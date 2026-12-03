@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Supplier Pre-Qualification</title>
+<link rel="icon" href="favicon-light.png" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="favicon-dark.png" media="(prefers-color-scheme: dark)" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="./" class="brand-logo-link" aria-label="Back to main page">
+      <img src="logo-white.png" alt="Pontiac Land" class="brand-logo" />
+    </a>
+    <div class="topbar-text">
+      <h1>Supplier Pre-Qualification</h1>
+    </div>
+  </header>
+
+  <nav class="menu-bar" aria-label="Main menu">
+    <a href="#lookup" class="menu-tab active" data-view="lookupView">Supplier Lookup</a>
+    <a href="#extract" class="menu-tab" data-view="extractView" hidden style="display:none">Extract PDF</a>
+  </nav>
+
+  <div class="page" id="lookupView">
+    <form id="searchForm" class="search-bar" autocomplete="off">
+      <textarea
+        id="uenInput"
+        rows="3"
+        placeholder="Enter one or more UENs, separated by comma, space or new line&#10;e.g. 201912345A, 200811223K"
+        aria-label="UEN list"
+        required
+      ></textarea>
+      <button type="submit" id="searchBtn">Search</button>
+    </form>
+
+    <div id="statusMsg" class="status-msg" hidden></div>
+
+    <div id="resultWrap" class="result-wrap" hidden>
+      <div class="result-toolbar">
+        <span id="resultCount" class="result-count"></span>
+        <div class="toolbar-actions">
+          <button type="button" id="pdfBtn" class="download-btn pdf-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM12 11a1 1 0 0 1 1 1v3.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 1 1 1.414-1.414L11 15.586V12a1 1 0 0 1 1-1z"/>
+            </svg>
+            Export as PDF
+          </button>
+          <button type="button" id="downloadBtn" class="download-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 13.586V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/>
+            </svg>
+            Download as Excel
+          </button>
+        </div>
+      </div>
+
+      <div id="tableFilters" class="table-filters">
+        <label class="filter-group">
+          <span>Estimated Project Value</span>
+          <span class="filter-prefix">S$</span>
+          <input type="text" id="tenderingLimitValue" class="filter-number" placeholder="e.g. 2,000,000" inputmode="numeric" autocomplete="off" />
+        </label>
+        <label class="filter-group">
+          <span>BCA Description</span>
+          <select id="descriptionFilter"><option value="">All</option></select>
+        </label>
+        <button type="button" id="clearFiltersBtn" class="clear-filters-btn" hidden>Clear filters</button>
+      </div>
+
+      <div class="table-scroll">
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>UEN</th>
+              <th>Entity Name</th>
+              <th class="col-center">BCA</th>
+              <th class="col-center">Description</th>
+              <th class="col-center">Grade</th>
+              <th class="col-center">Tender Limit</th>
+              <th class="col-center">Expiry Date</th>
+              <th>BizSAFE Certification</th>
+              <th>ACRA Status</th>
+              <th>SGBC</th>
+              <th>Green 100</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="searchGuide" class="search-guide">
+      <p class="search-guide-title">PLEASE READ</p>
+
+      <p class="search-guide-text">This platform allows users to verify whether a supplier possesses the following qualifications:</p>
+      <ol>
+        <li>Relevant BCA workhead (e.g., BCA ME05 - Electrical Engineering for Electrical works)</li>
+        <li>BizSAFE Certification</li>
+        <li>ACRA status (Live status)</li>
+        <li>Sustainability Qualification (SGBC &amp; Green 100)</li>
+      </ol>
+
+      <p class="search-guide-text"><strong>NOTE:</strong> Track records, Latest audited financial report, Redacted bank statements, supplier Public Liability Insurance, Work Injury Compensation Insurance Policy, and/or Professional Indemnity Insurance (for consultants) shall be collected separately via email.</p>
+
+      <p class="search-guide-subtitle">Follow the steps below:</p>
+      <ol>
+        <li>Enter the UEN of the supplier(s) to be verified. Multiple UENs may be entered at the same time, separated by a space or comma. Example: 201912345A, 200811223K or 201912345A 200811223K</li>
+        <li>Run Verification: Press Search to initiate the verification.</li>
+        <li>Enter the Estimated Procurement Value (EPV) of the proposed work or project.</li>
+        <li>Review Eligibility Status</li>
+      </ol>
+
+      <p class="search-guide-text">For any clarifications on the search results, please contact <a href="mailto:gp.notification@pontiacland.com">gp.notification@pontiacland.com</a> for further assistance.</p>
+    </div>
+  </div>
+
+  <div class="page" id="extractView" hidden>
+    <form id="extractForm" class="extract-form" autocomplete="off">
+      <label class="drop-zone" id="dropZone">
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden />
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM12 11a1 1 0 0 1 1 1v3.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 1 1 1.414-1.414L11 15.586V12a1 1 0 0 1 1-1z"/></svg>
+        <span id="dropText">Click or drop contract PDF(s) here</span>
+        <span class="drop-hint">Max 20 MB per file · Annex I “Contract Price and Schedule of Rates” is extracted</span>
+      </label>
+      <div class="extract-options">
+        <label class="filter-group">
+          <span>AI model</span>
+          <select id="modelSelect">
+            <option value="gemini-3.5-flash" selected>Gemini 3.5 Flash (fast, recommended)</option>
+            <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro (slower)</option>
+          </select>
+        </label>
+        <label class="filter-group">
+          <span>Type of Equipment</span>
+          <input type="text" id="typeInput" class="filter-number" placeholder="auto (e.g. BMS)" maxlength="40" />
+        </label>
+        <button type="submit" id="extractBtn" class="primary-btn" disabled>Extract</button>
+      </div>
+    </form>
+
+    <div id="extractStatus" class="status-msg" hidden></div>
+
+    <div id="extractWrap" class="result-wrap" hidden>
+      <div class="result-toolbar">
+        <span id="extractCount" class="result-count"></span>
+        <div class="toolbar-actions">
+          <button type="button" id="clearExtractBtn" class="clear-filters-btn">Clear table</button>
+          <button type="button" id="extractPdfBtn" class="download-btn pdf-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM12 11a1 1 0 0 1 1 1v3.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 1 1 1.414-1.414L11 15.586V12a1 1 0 0 1 1-1z"/>
+            </svg>
+            Export as PDF
+          </button>
+          <button type="button" id="extractDownloadBtn" class="download-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L11 13.586V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/>
+            </svg>
+            Download as Excel
+          </button>
+        </div>
+      </div>
+      <div class="extract-note">AI-extracted — please check before use. Cells are editable; click a cell to correct it.</div>
+      <div class="table-scroll">
+        <table id="extractTable" class="extract-table">
+          <thead><tr id="extractHead"></tr></thead>
+          <tbody id="extractBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay" hidden>
+    <div class="loading-box">
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div id="progressLabel" class="progress-label">0%</div>
+      <div class="loading-text" id="loadingText">Looking up UEN(s) against BCA via Gemini…</div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+  <script src="extract.js"></script>
+</body>
+</html>
